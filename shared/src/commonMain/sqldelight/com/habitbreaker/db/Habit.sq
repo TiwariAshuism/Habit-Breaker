@@ -1,0 +1,4 @@
+-- Placeholder schema so SQLDelight can generate code; replace with full tables.
+CREATE TABLE habit_placeholder (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT
+);

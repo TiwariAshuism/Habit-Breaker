@@ -1,0 +1,65 @@
+# Gradle
+.gradle/
+**/build/
+
+# Kotlin / KMP
+.kotlin/
+
+# Local machine secrets (SDK path, etc.)
+local.properties
+*.local
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+# Keep shared run configs if you want (uncomment):
+# !/.idea/runConfigurations.xml
+# !/.idea/codeStyles/
+
+# Android build artifacts
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+
+# NDK / CMake
+.externalNativeBuild/
+.cxx/
+
+# Profiling / heap dumps
+*.hprof
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# iOS / Xcode
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+DerivedData/
+
+# CocoaPods (if added later)
+Pods/
+
+# Node (if you add JS tooling)
+node_modules/
+
+# Kotlin/Native caches (sometimes outside build/)
+.konan/
