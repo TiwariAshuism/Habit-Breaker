@@ -5,9 +5,10 @@
 # Kotlin / KMP
 .kotlin/
 
-# Local machine secrets (SDK path, etc.)
+# Local machine secrets (SDK path, RevenueCat keys, etc.)
 local.properties
 *.local
+iosApp/**/Secrets.xcconfig
 
 # Android Studio / IntelliJ IDEA
 .idea/

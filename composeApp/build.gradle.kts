@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -31,6 +32,9 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
+            implementation(libs.revenuecat.purchases.kmp.core)
+            // Native Android SDK (compile classpath for Purchases.configure); version aligns with hybrid-common from KMP.
+            implementation(libs.revenuecat.purchases.android.sdk)
         }
         commonMain.dependencies {
             implementation(projects.shared)
@@ -50,6 +54,13 @@ kotlin {
     }
 }
 
+val localProperties = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) {
+        f.inputStream().use { load(it) }
+    }
+}
+
 android {
     namespace = "com.example.habitbreaker"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
@@ -60,6 +71,15 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
+        val revenueCatKey =
+            localProperties.getProperty("REVENUECAT_API_KEY_ANDROID", "").orEmpty()
+        val escaped = revenueCatKey
+            .replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+        buildConfigField("String", "REVENUECAT_API_KEY", "\"$escaped\"")
+    }
+    buildFeatures {
+        buildConfig = true
     }
     packaging {
         resources {
@@ -79,5 +99,9 @@ android {
 
 dependencies {
     debugImplementation(libs.compose.uiTooling)
+}
+
+tasks.matching { it.name == "embedAndSignAppleFrameworkForXcode" }.configureEach {
+    dependsOn(rootProject.tasks.named("syncIosSecretsFromLocalProperties"))
 }
 

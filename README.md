@@ -16,10 +16,11 @@ A **Kotlin Multiplatform** app that helps users track how long they have stayed 
 8. [Data and persistence](#data-and-persistence)
 9. [Dependency injection (Koin)](#dependency-injection-koin)
 10. [Dependencies (versions catalog)](#dependencies-versions-catalog)
-11. [Prerequisites](#prerequisites)
-12. [Build and run](#build-and-run)
-13. [SQLDelight](#sqldelight)
-14. [Roadmap and integration notes](#roadmap-and-integration-notes)
+11. [RevenueCat API keys (public repos)](#revenuecat-api-keys-public-repos)
+12. [Prerequisites](#prerequisites)
+13. [Build and run](#build-and-run)
+14. [SQLDelight](#sqldelight)
+15. [Roadmap and integration notes](#roadmap-and-integration-notes)
 
 ---
 
@@ -67,6 +68,7 @@ Habit Breaker/
 ├── iosApp/                     # Xcode project / SwiftUI shell
 ├── gradle/
 │   └── libs.versions.toml      # Centralized dependency versions
+├── local.properties.example    # Template for secret keys (copy to local.properties)
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── README.md
@@ -192,6 +194,21 @@ Versions and coordinates live in **`gradle/libs.versions.toml`**. Notable entrie
 | AndroidX Work | Background work (e.g. notifications on Android) |
 
 To add a library, define it in **`libs.versions.toml`**, reference it in **`shared/build.gradle.kts`** or **`composeApp/build.gradle.kts`**, and sync Gradle.
+
+---
+
+## RevenueCat API keys (public repos)
+
+RevenueCat **public** SDK keys are still worth keeping out of Git so random forks cannot attach to your project or burn API quota. This repo uses a standard pattern:
+
+1. **`local.properties`** (at the project root) is **gitignored**. Put your real keys only there.
+2. **`local.properties.example`** is **committed** with placeholder values — copy it to `local.properties` and replace the placeholders.
+3. **Android**: `composeApp/build.gradle.kts` reads `REVENUECAT_API_KEY_ANDROID` from `local.properties` and injects it into **`BuildConfig.REVENUECAT_API_KEY`**. **`HabitBreakerApplication`** calls `Purchases.configure(...)` on startup. If the key is missing, the app logs a warning and skips configuration (subscriptions stay inert until you add a key).
+4. **Native Android SDK**: `composeApp` also depends on `com.revenuecat.purchases:purchases` (see `libs.versions.toml`) so `Purchases` / `PurchasesConfiguration` resolve at compile time; the version is aligned with the `purchases-hybrid-common` chain pulled in by `purchases-kmp-core`.
+5. **CI / teammates**: each machine needs its own `local.properties` or inject the property via environment (e.g. write `REVENUECAT_API_KEY_ANDROID=...` into `local.properties` in CI from a **secret** store — never echo keys in logs).
+6. **iOS (Xcode does not read `local.properties`)**: Gradle task **`syncIosSecretsFromLocalProperties`** reads **`REVENUECAT_API_KEY_IOS`** from the root `local.properties` and writes **`iosApp/Configuration/Secrets.xcconfig`** (gitignored). `Config.xcconfig` includes it with `#include?`. The value is exposed to the app as **`RevenueCatPublicAPIKey`** in `Info.plist` via `$(REVENUECAT_API_KEY_IOS)`. The Xcode **Compile Kotlin Framework** build phase runs `./gradlew syncIosSecretsFromLocalProperties` before embedding the framework, and **`embedAndSignAppleFrameworkForXcode`** also depends on that task. Add the **RevenueCat Swift package** in Xcode (`https://github.com/RevenueCat/purchases-ios-spm`) so `RevenueCatBootstrap.swift` can call `Purchases.configure`; without the package, the key is still loaded but you will see a log telling you to add SPM. See **`iosApp/Configuration/Secrets.xcconfig.example`** for a manual template.
+
+**Never commit**: `local.properties`, real `.xcconfig` secrets, keystores, or **RevenueCat secret** API keys (server-side only — those must never ship in an app).
 
 ---
 
