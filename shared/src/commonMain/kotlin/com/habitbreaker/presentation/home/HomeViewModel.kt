@@ -43,7 +43,8 @@ class HomeViewModel(
                     is HomeUiState.PostSlip,
                     is HomeUiState.MilestoneCelebration,
                     is HomeUiState.ConfirmingSlip,
-                    -> return@collectLatest
+                        -> return@collectLatest
+
                     else -> Unit
                 }
                 if (habit == null) {

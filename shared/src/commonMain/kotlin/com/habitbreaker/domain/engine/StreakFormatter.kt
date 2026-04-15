@@ -21,10 +21,12 @@ object StreakFormatter {
                 val h = hours.toInt()
                 if (h > 0) "$days days $h hours" else "$days days"
             }
+
             hours > 0 -> {
                 val m = minutes.toInt()
                 if (m > 0) "$hours hours $m minutes" else "$hours hours"
             }
+
             else -> "${minutes.coerceAtLeast(1)} minutes"
         }
     }

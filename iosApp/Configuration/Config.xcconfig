@@ -1,9 +1,9 @@
 #include? "Secrets.xcconfig"
 
-TEAM_ID=
+TEAM_ID =
 
-PRODUCT_NAME=HabitBreaker
-PRODUCT_BUNDLE_IDENTIFIER=com.example.habitbreaker.HabitBreaker$(TEAM_ID)
+PRODUCT_NAME = HabitBreaker
+PRODUCT_BUNDLE_IDENTIFIER = com.example.habitbreaker.HabitBreaker$(TEAM_ID)
 
-CURRENT_PROJECT_VERSION=1
-MARKETING_VERSION=1.0
+CURRENT_PROJECT_VERSION = 1
+MARKETING_VERSION = 1.0

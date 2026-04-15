@@ -1,10 +1,10 @@
 package com.habitbreaker.presentation.onboarding
 
+import androidx.lifecycle.viewModelScope
 import com.habitbreaker.domain.clock.TimeProvider
 import com.habitbreaker.domain.model.HabitPreset
 import com.habitbreaker.domain.repository.HabitRepository
 import com.habitbreaker.presentation.mvi.BaseMviViewModel
-import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 
 class OnboardingViewModel(
@@ -19,9 +19,11 @@ class OnboardingViewModel(
             is OnboardingIntent.SelectPreset -> setState {
                 copy(selectedPreset = intent.preset, errorMessage = null)
             }
+
             is OnboardingIntent.CustomNameChanged -> setState {
                 copy(customName = intent.name, errorMessage = null)
             }
+
             OnboardingIntent.TapStart -> startHabit()
         }
     }

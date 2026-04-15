@@ -11,13 +11,16 @@ sealed interface HomeUiState {
         val streakDisplay: String,
         val milestoneProgress: Float,
     ) : HomeUiState
+
     data class ConfirmingSlip(
         val streakSummary: String,
     ) : HomeUiState
+
     data class PostSlip(
         val brokenStreakMs: Long,
         val wasPersonalBest: Boolean,
     ) : HomeUiState
+
     data class MilestoneCelebration(
         val milestoneLabel: String,
     ) : HomeUiState

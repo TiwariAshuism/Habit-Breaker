@@ -15,7 +15,7 @@ class StatsViewModel(
         when (intent) {
             StatsIntent.Appeared,
             StatsIntent.Refresh,
-            -> load()
+                -> load()
         }
     }
 

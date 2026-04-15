@@ -19,7 +19,7 @@ class HabitBreakerApplication : Application() {
             Log.w(
                 TAG,
                 "RevenueCat: missing REVENUECAT_API_KEY_ANDROID in local.properties — " +
-                    "subscriptions disabled until configured.",
+                        "subscriptions disabled until configured.",
             )
             return
         }

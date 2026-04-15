@@ -1,4 +1,3 @@
-import java.io.File
 import java.util.Properties
 
 plugins {
@@ -19,7 +18,8 @@ plugins {
  */
 tasks.register("syncIosSecretsFromLocalProperties") {
     group = "build"
-    description = "Writes iosApp/Configuration/Secrets.xcconfig from REVENUECAT_API_KEY_IOS in local.properties"
+    description =
+        "Writes iosApp/Configuration/Secrets.xcconfig from REVENUECAT_API_KEY_IOS in local.properties"
     val rootDir = project.projectDir
     doLast {
         val props = Properties()
